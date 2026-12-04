@@ -1,7 +1,7 @@
 plugins { id 'com.android.application' }
 android { namespace 'uk.choreography.studio'; compileSdk 35
- defaultConfig { applicationId 'com.choreography.videostudio'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' }
+ defaultConfig { applicationId 'com.choreography.videostudio'; minSdk 26; targetSdk 34; versionCode 3; versionName '1.2' }
  signingConfigs { release { storeFile file('../video-studio.keystore'); storePassword System.getenv('KEYSTORE_PASSWORD') ?: 'android'; keyAlias 'videostudio'; keyPassword System.getenv('KEYSTORE_PASSWORD') ?: 'android' } }
  buildTypes { release { signingConfig signingConfigs.release } }
 }
-dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
+dependencies { implementation 'androidx.webkit:webkit:1.12.1'; implementation 'org.videolan.android:libvlc-all:3.6.0' }
