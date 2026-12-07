@@ -20,7 +20,7 @@ jobs:
           cp node_modules/pdfjs-dist/build/pdf.min.mjs node_modules/pdfjs-dist/build/pdf.worker.min.mjs app/src/main/assets/
           cp -r node_modules/pdfjs-dist/cmaps node_modules/pdfjs-dist/standard_fonts app/src/main/assets/
           npx esbuild music-entry.js --bundle --platform=browser --format=esm --outfile=app/src/main/assets/metadata.mjs
-      - run: gradle assembleRelease
+      - run: gradle clean assembleRelease --stacktrace --no-build-cache
         env:
           KEYSTORE_PASSWORD: android
       - uses: actions/upload-artifact@v4
